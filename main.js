@@ -81,24 +81,41 @@ if ("IntersectionObserver" in window) {
   lbItems.forEach((el) => el.classList.add("is-in"));
 }
 
-const lbImgs = [...document.querySelectorAll(".lb__tile img")];
-if (lbImgs.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const lbTiles = [...document.querySelectorAll(".lb__tile")];
+if (lbTiles.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   let lbTick = false;
   const parallax = () => {
     const vh = window.innerHeight;
-    lbImgs.forEach((img, i) => {
-      const r = img.parentElement.getBoundingClientRect();
+    lbTiles.forEach((tile, i) => {
+      const r = tile.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
       // -1 when the tile enters at the bottom, +1 when it leaves at the top
       const p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
       const strength = i % 2 ? 8 : 10.5; // neighbours move at different speeds
-      img.style.transform = `translate3d(0, ${(-p * strength).toFixed(2)}%, 0)`;
+      const t = `translate3d(0, ${(-p * strength).toFixed(2)}%, 0)`;
+      tile.querySelectorAll("img").forEach((img) => { img.style.transform = t; });
     });
     lbTick = false;
   };
   window.addEventListener("scroll", () => { if (!lbTick) { requestAnimationFrame(parallax); lbTick = true; } }, { passive: true });
   window.addEventListener("resize", parallax);
   parallax();
+}
+
+// Street luxury slideshow inside the lookbook
+const showSlides = [...document.querySelectorAll(".lb__slide")];
+if (showSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let s = 0;
+  let showTimer = null;
+  const showNext = () => {
+    showSlides[s].classList.remove("is-active");
+    s = (s + 1) % showSlides.length;
+    showSlides[s].classList.add("is-active");
+  };
+  const showStart = () => { if (!showTimer) showTimer = setInterval(showNext, 3200); };
+  const showStop = () => { clearInterval(showTimer); showTimer = null; };
+  document.addEventListener("visibilitychange", () => (document.hidden ? showStop() : showStart()));
+  showStart();
 }
 
 // Hero slideshow: swap every ~5s with a slow crossfade; pauses when the tab is hidden or motion is reduced
