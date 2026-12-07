@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio O2 · Mode de rue · קריית שמונה</title>
+  <meta name="description" content="Studio O2 — אופנת רחוב יוקרתית בשדרות תל חי, קריית שמונה. בגדים, סטים ונעליים במחירים שמתאימים לכל כיס.">
+  <meta name="theme-color" content="#0d0d0e">
+  <script>try { if (sessionStorage.getItem("o2-intro")) document.documentElement.classList.add("no-intro"); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+  <div class="intro" aria-hidden="true"><span class="intro__logo en">O2</span></div>
+
+  <header class="header">
+    <nav class="nav nav--start" aria-label="ניווט ראשי">
+      <a class="en" href="#lookbook">Lookbook</a>
+    </nav>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="פתח תפריט"><span></span><span></span></button>
+    <a class="logo en" href="#top" aria-label="Studio O2 — לראש העמוד"><small>Studio</small>O2</a>
+    <nav class="nav nav--end" aria-label="ניווט משני">
+      <a class="en" href="#visit">The Store</a>
+      <a class="icon-link" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="אינסטגרם">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+      </a>
+    </nav>
+    <a class="icon-link mobile-only js-wa" href="#" data-msg="היי Studio O2" aria-label="וואטסאפ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+    </a>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="en" href="#lookbook">Lookbook</a>
+    <a class="en" href="#visit">The Store</a>
+    <a class="en" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__slides" aria-hidden="false">
+        <img class="hero__img is-active" src="img/hero.webp" width="2800" height="2077" fetchpriority="high" alt="לקוח בחליפה שחורה של Studio O2 עם שקית Mode de rue">
+        <img class="hero__img" src="img/hero-2.webp" width="1169" height="1433" alt="חולצת סריג אוברסייז בצבע שמנת עם מכנסיים רחבים" style="--pos:50% 28%;--pos-m:50% 20%">
+        <img class="hero__img" src="img/hero-3.webp" width="1014" height="774" alt="חולצת Mode de rue ירוקה ושקית קנייה של החנות" style="--pos:70% 40%;--pos-m:72% 40%">
+      </div>
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="hero__kicker en">Mode de rue</p>
+        <h1 id="hero-title" class="hero__title en">Street Luxury</h1>
+        <p class="hero__sub">אופנת רחוב יוקרתית, בשדרות תל חי.</p>
+        <a class="btn" href="#lookbook"><span class="en">View Lookbook</span></a>
+      </div>
+    </section>
+
+    <section class="cats" aria-label="קטגוריות">
+      <a class="cat reveal js-wa" href="#" data-msg="היי, אשמח לשמוע מה חדש בבגדים">
+        <img src="img/clothing.webp" width="688" height="787" loading="lazy" alt="חולצת פסים ומכנסיים בצבע בז'">
+        <span class="cat__label"><span class="en">Clothing</span><small>בגדים</small></span>
+      </a>
+      <a class="cat reveal js-wa" href="#" data-msg="היי, אשמח לשמוע על הסטים החדשים">
+        <img src="img/sets.webp" width="908" height="1200" loading="lazy" alt="סט קפוצ'ון ומכנסיים בצבע מוקה">
+        <span class="cat__label"><span class="en">Sets</span><small>סטים</small></span>
+      </a>
+      <a class="cat reveal js-wa" href="#" data-msg="היי, אשמח לשמוע אילו נעליים יש במלאי">
+        <img src="img/item-03.webp" width="905" height="1200" loading="lazy" alt="סניקרס זמש תכלת" style="object-position:50% 60%">
+        <span class="cat__label"><span class="en">Shoes</span><small>נעליים</small></span>
+      </a>
+    </section>
+
+    <section class="lookbook" id="lookbook" aria-labelledby="look-title">
+      <header class="section__head reveal">
+        <h2 id="look-title" class="section__title en">Lookbook</h2>
+      </header>
+      <figure class="look look--wide reveal"><img src="img/item-01b.webp" width="1035" height="772" loading="lazy" alt="מכנסי בוקלה סגולים עם חולצה לבנה וסניקרס לבנות"></figure>
+      <div class="look-pair">
+        <figure class="look reveal"><img src="img/item-01.webp" width="757" height="1200" loading="lazy" alt="מכנסיים קצרים סגולים במרקם בוקלה"></figure>
+        <figure class="look look--low reveal"><img src="img/item-05.webp" width="1117" height="1200" loading="lazy" alt="סט VOGA STUDIO שחור ולבן"></figure>
+      </div>
+      <div class="look-pair look-pair--flip">
+        <figure class="look look--low reveal"><img src="img/item-04.webp" width="909" height="1200" loading="lazy" alt="סניקרס זמש אפור כהה"></figure>
+        <figure class="look reveal"><img src="img/item-06.webp" width="1095" height="1200" loading="lazy" alt="סט VOGA STUDIO בצבע עצם"></figure>
+      </div>
+      <div class="look-pair">
+        <figure class="look reveal"><img src="img/shoes.webp" width="902" height="1200" loading="lazy" alt="סניקרס זמש בצבע שמנת"></figure>
+        <figure class="look look--low reveal"><img src="img/store.webp" width="909" height="1200" loading="lazy" alt="סניקרס זמש שחור"></figure>
+      </div>
+    </section>
+
+    <section class="store" id="visit" aria-labelledby="visit-title">
+      <!-- Background photo: replace img/store-bg.webp with the owner's shop photo -->
+      <img class="store__bg" src="img/store-bg.webp" width="909" height="1200" loading="lazy" alt="">
+      <div class="store__shade"></div>
+      <div class="store__card reveal">
+        <h2 id="visit-title" class="section__title en">The Store</h2>
+        <p class="store__lead">שדרות תל חי, קריית שמונה. בואו למדוד, נעזור לכם למצוא את המידה.</p>
+        <dl class="info">
+          <div><dt>כתובת</dt><dd>שדרות תל חי <span class="todo">[מספר]</span>, קריית שמונה</dd></div>
+          <div><dt>שעות</dt><dd><span class="todo">[להשלים מבעל החנות]</span></dd></div>
+          <div><dt>טלפון</dt><dd><span class="todo">[להשלים]</span></dd></div>
+        </dl>
+        <div class="store__ctas">
+          <a class="btn btn--solid" href="https://waze.com/ul?q=%D7%A9%D7%93%D7%A8%D7%95%D7%AA%20%D7%AA%D7%9C%20%D7%97%D7%99%20%D7%A7%D7%A8%D7%99%D7%99%D7%AA%20%D7%A9%D7%9E%D7%95%D7%A0%D7%94&navigate=yes" target="_blank" rel="noopener">נווטו ב-Waze</a>
+          <a class="btn js-wa" href="#" data-msg="היי Studio O2, יש לי שאלה">וואטסאפ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="ig" aria-labelledby="ig-title">
+      <a class="ig__head reveal" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener">
+        <h2 id="ig-title" class="section__title en">@studio_02luxury</h2>
+        <span class="ig__follow">עקבו באינסטגרם</span>
+      </a>
+      <div class="ig__row">
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/hero-3.webp" width="1014" height="774" loading="lazy" alt="פוסט אינסטגרם: חולצת Mode de rue ירוקה"></a>
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/hero-2.webp" width="1169" height="1433" loading="lazy" alt="פוסט אינסטגרם: חולצת סריג שמנת"></a>
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/item-03.webp" width="905" height="1200" loading="lazy" alt="פוסט אינסטגרם: סניקרס תכלת" style="object-position:50% 60%"></a>
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/clothing.webp" width="688" height="787" loading="lazy" alt="פוסט אינסטגרם: לוק בז'"></a>
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/item-01.webp" width="757" height="1200" loading="lazy" alt="פוסט אינסטגרם: מכנסי בוקלה סגולים"></a>
+        <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/item-05.webp" width="1117" height="1200" loading="lazy" alt="פוסט אינסטגרם: סט VOGA שחור"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo en"><small>Studio</small>O2</p>
+    <p class="footer__tag en">Mode de rue — Street Luxury</p>
+    <nav class="footer__links" aria-label="קישורים">
+      <a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener">Instagram</a>
+      <a class="js-wa" href="#" data-msg="היי Studio O2">WhatsApp</a>
+      <a href="#" class="todo-link">הצהרת נגישות</a>
+    </nav>
+    <p class="footer__copy">© <span id="year"></span> Studio O2 · קריית שמונה</p>
+  </footer>
+
+  <a class="wa-float js-wa" href="#" data-msg="היי Studio O2, יש לי שאלה" aria-label="שלחו הודעת וואטסאפ">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+  </svg>
+
+  <script src="main.js"></script>
+</body>
+</html>
