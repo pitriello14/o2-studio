@@ -105,7 +105,9 @@ svg .fill { fill: currentColor; stroke: none; }
 .product__meta { display: block; font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--text-2); }
 
 /* Lookbook: uncropped photos, editorial rhythm */
-.look img { width: 100%; }
+.look a { display: block; overflow: hidden; }
+.look img { width: 100%; transition: transform 1.2s var(--ease), opacity .4s; }
+.look a:hover img { transform: scale(1.03); opacity: .9; }
 .look--wide { margin-bottom: clamp(6px, .8vw, 12px); }
 .look-pair--flip { grid-template-columns: 1.1fr 1fr; }
 .look-pair { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(6px, .8vw, 12px); align-items: start; margin-bottom: clamp(6px, .8vw, 12px); }
