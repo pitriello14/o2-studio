@@ -66,6 +66,41 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el) => el.classList.add("is-in"));
 }
 
+// Lookbook: wipe reveal + scroll parallax (images drift inside their frames)
+const lbItems = document.querySelectorAll(".lb__tile, .lb__line");
+if ("IntersectionObserver" in window) {
+  const lbIo = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      lbIo.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+  lbItems.forEach((el) => lbIo.observe(el));
+} else {
+  lbItems.forEach((el) => el.classList.add("is-in"));
+}
+
+const lbImgs = [...document.querySelectorAll(".lb__tile img")];
+if (lbImgs.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let lbTick = false;
+  const parallax = () => {
+    const vh = window.innerHeight;
+    lbImgs.forEach((img, i) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      // -1 when the tile enters at the bottom, +1 when it leaves at the top
+      const p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+      const strength = i % 2 ? 8 : 10.5; // neighbours move at different speeds
+      img.style.transform = `translate3d(0, ${(-p * strength).toFixed(2)}%, 0)`;
+    });
+    lbTick = false;
+  };
+  window.addEventListener("scroll", () => { if (!lbTick) { requestAnimationFrame(parallax); lbTick = true; } }, { passive: true });
+  window.addEventListener("resize", parallax);
+  parallax();
+}
+
 // Hero slideshow: swap every ~5s with a slow crossfade; pauses when the tab is hidden or motion is reduced
 const slides = [...document.querySelectorAll(".hero__img")];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

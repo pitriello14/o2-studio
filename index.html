@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/hero.webp">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
@@ -73,21 +73,18 @@
     </section>
 
     <section class="lookbook" id="lookbook" aria-labelledby="look-title">
-      <header class="section__head reveal">
+      <header class="lb__head">
         <h2 id="look-title" class="section__title en">Lookbook</h2>
       </header>
-      <figure class="look look--wide reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/item-01b.webp" width="1035" height="772" loading="lazy" alt="מכנסי בוקלה סגולים עם חולצה לבנה וסניקרס לבנות"></a></figure>
-      <div class="look-pair">
-        <figure class="look reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/item-01.webp" width="757" height="1200" loading="lazy" alt="מכנסיים קצרים סגולים במרקם בוקלה"></a></figure>
-        <figure class="look look--low reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/item-05.webp" width="1117" height="1200" loading="lazy" alt="סט VOGA STUDIO שחור ולבן"></a></figure>
-      </div>
-      <div class="look-pair look-pair--flip">
-        <figure class="look look--low reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/item-04.webp" width="909" height="1200" loading="lazy" alt="סניקרס זמש אפור כהה"></a></figure>
-        <figure class="look reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/item-06.webp" width="1095" height="1200" loading="lazy" alt="סט VOGA STUDIO בצבע עצם"></a></figure>
-      </div>
-      <div class="look-pair">
-        <figure class="look reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/shoes.webp" width="902" height="1200" loading="lazy" alt="סניקרס זמש בצבע שמנת"></a></figure>
-        <figure class="look look--low reveal"><a href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener" aria-label="צפו באינסטגרם"><img src="img/store.webp" width="909" height="1200" loading="lazy" alt="סניקרס זמש שחור"></a></figure>
+      <div class="lb">
+        <a class="lb__tile lb--a" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/item-01b.webp" width="1035" height="772" loading="lazy" alt="מכנסי בוקלה סגולים עם חולצה לבנה, ושקית Mode de rue" style="object-position:60% 50%"></a>
+        <a class="lb__tile lb--b" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/item-01.webp" width="757" height="1200" loading="lazy" alt="מכנסי הבוקלה הסגולים על המתלה בחנות" style="object-position:50% 45%"></a>
+        <p class="lb__line lb--t1 en"><em>Mode de rue.</em></p>
+        <a class="lb__tile lb--c" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/hero-2.webp" width="1169" height="1433" loading="lazy" alt="חולצת סריג אוברסייז בצבע שמנת" style="object-position:50% 30%"></a>
+        <a class="lb__tile lb--d" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/hero-3.webp" width="1014" height="774" loading="lazy" alt="חולצת Mode de rue ירוקה ושקית החנות" style="object-position:65% 45%"></a>
+        <p class="lb__line lb--t2"><span class="en"><em>Street luxury</em></span> — בשדרות תל חי.</p>
+        <a class="lb__tile lb--e" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/hero.webp" width="2800" height="2077" loading="lazy" alt="לוק שחור מלא מול החנות" style="object-position:62% 35%"></a>
+        <a class="lb__tile lb--f" href="https://www.instagram.com/studio_02luxury/" target="_blank" rel="noopener"><img src="img/clothing.webp" width="688" height="787" loading="lazy" alt="חולצת פסים ומכנסיים בצבע בז'" style="object-position:50% 30%"></a>
       </div>
     </section>
 
@@ -145,6 +142,6 @@
     <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
   </svg>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
