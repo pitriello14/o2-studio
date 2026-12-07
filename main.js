@@ -102,19 +102,39 @@ if (lbTiles.length && !window.matchMedia("(prefers-reduced-motion: reduce)").mat
   parallax();
 }
 
-// Street luxury slideshow inside the lookbook
-const showSlides = [...document.querySelectorAll(".lb__slide")];
-if (showSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let s = 0;
+// Street luxury slideshow: slides sideways every 3s, swipeable, loops seamlessly
+const track = document.querySelector(".lb__track");
+if (track) {
+  const real = track.children.length;
+  track.appendChild(track.children[0].cloneNode(true)); // clone of slide 1 for a seamless loop
+  const dots = [...document.querySelectorAll(".lb__dots i")];
+  let idx = 0;
   let showTimer = null;
-  const showNext = () => {
-    showSlides[s].classList.remove("is-active");
-    s = (s + 1) % showSlides.length;
-    showSlides[s].classList.add("is-active");
+  const go = (n, anim = true) => {
+    track.classList.toggle("no-anim", !anim);
+    idx = n;
+    track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
+    dots.forEach((d, i) => d.classList.toggle("is-on", i === idx % real));
   };
-  const showStart = () => { if (!showTimer) showTimer = setInterval(showNext, 3200); };
+  track.addEventListener("transitionend", (e) => {
+    if (e.target !== track) return;
+    if (idx === real) { go(0, false); void track.offsetWidth; track.classList.remove("no-anim"); }
+  });
+  const next = () => { if (idx < real) go(idx + 1); };
+  const prev = () => { if (idx === 0) { go(real, false); void track.offsetWidth; } go(idx - 1); };
+  const showStart = () => { if (!showTimer) showTimer = setInterval(next, 3200); };
   const showStop = () => { clearInterval(showTimer); showTimer = null; };
   document.addEventListener("visibilitychange", () => (document.hidden ? showStop() : showStart()));
+  // Swipe
+  let x0 = null;
+  track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; showStop(); }, { passive: true });
+  track.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+    x0 = null;
+    showStart();
+  });
   showStart();
 }
 
