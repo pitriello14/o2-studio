@@ -4,6 +4,8 @@
 const WHATSAPP_NUMBER = "";
 
 document.documentElement.classList.add("js");
+// "Stop animations": OS setting or the accessibility panel / hero pause button
+const motionOff = () => document.documentElement.classList.contains("a11y-motion") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Intro: show once per session, and never let it block the page
@@ -85,6 +87,8 @@ const lbTiles = [...document.querySelectorAll(".lb__tile")];
 if (lbTiles.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   let lbTick = false;
   const parallax = () => {
+    lbTick = false;
+    if (motionOff()) { lbTiles.forEach((t) => t.querySelectorAll("img").forEach((img) => { img.style.transform = ""; })); return; }
     const vh = window.innerHeight;
     lbTiles.forEach((tile, i) => {
       const r = tile.getBoundingClientRect();
@@ -120,9 +124,9 @@ if (track) {
     if (e.target !== track) return;
     if (idx === real) { go(0, false); void track.offsetWidth; track.classList.remove("no-anim"); }
   });
-  const next = () => { if (idx < real) go(idx + 1); };
+  const next = (auto) => { if (auto === true && motionOff()) return; if (idx < real) go(idx + 1); };
   const prev = () => { if (idx === 0) { go(real, false); void track.offsetWidth; } go(idx - 1); };
-  const showStart = () => { if (!showTimer) showTimer = setInterval(next, 3200); };
+  const showStart = () => { if (!showTimer) showTimer = setInterval(() => next(true), 3200); };
   const showStop = () => { clearInterval(showTimer); showTimer = null; };
   document.addEventListener("visibilitychange", () => (document.hidden ? showStop() : showStart()));
   // Swipe
@@ -145,6 +149,7 @@ if (slides.length > 1 && !reduceMotion) {
   let current = 0;
   let timer = null;
   const next = () => {
+    if (motionOff()) return;
     slides[current].classList.remove("is-active");
     current = (current + 1) % slides.length;
     slides[current].classList.add("is-active");
