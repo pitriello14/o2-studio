@@ -1,7 +1,7 @@
 // Studio O2 — small, dependency-free interactions.
 
 // TODO before launch: the owner's WhatsApp number, international format, digits only (e.g. 972501234567).
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "972526763598";
 
 document.documentElement.classList.add("js");
 // "Stop animations": OS setting or the accessibility panel / hero pause button
