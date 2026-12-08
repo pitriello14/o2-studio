@@ -95,7 +95,7 @@ if (lbTiles.length && !window.matchMedia("(prefers-reduced-motion: reduce)").mat
       if (r.bottom < -100 || r.top > vh + 100) return;
       // -1 when the tile enters at the bottom, +1 when it leaves at the top
       const p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
-      const strength = i % 2 ? 8 : 10.5; // neighbours move at different speeds
+      const strength = i % 2 ? 7 : 8; // neighbours move at different speeds
       const t = `translate3d(0, ${(-p * strength).toFixed(2)}%, 0)`;
       tile.querySelectorAll("img").forEach((img) => { img.style.transform = t; });
     });
@@ -110,14 +110,15 @@ if (lbTiles.length && !window.matchMedia("(prefers-reduced-motion: reduce)").mat
 const track = document.querySelector(".lb__track");
 if (track) {
   const real = track.children.length;
-  track.appendChild(track.children[0].cloneNode(true)); // clone of slide 1 for a seamless loop
+  [...track.children].forEach((s) => { const c = s.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); }); // clones for a seamless loop
   const dots = [...document.querySelectorAll(".lb__dots i")];
   let idx = 0;
   let showTimer = null;
   const go = (n, anim = true) => {
     track.classList.toggle("no-anim", !anim);
     idx = n;
-    track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
+    const step = (track.children[0].offsetWidth / track.offsetWidth) * 100; // 1 slide on phones, 3 on desktop
+    track.style.transform = `translate3d(${-idx * step}%, 0, 0)`;
     dots.forEach((d, i) => d.classList.toggle("is-on", i === idx % real));
   };
   track.addEventListener("transitionend", (e) => {
@@ -139,6 +140,7 @@ if (track) {
     x0 = null;
     showStart();
   });
+  window.addEventListener("resize", () => go(idx, false));
   showStart();
 }
 
